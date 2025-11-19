@@ -1,0 +1,6 @@
+{% extends 'app_Disney/base.html' %}
+{% block content %}
+<h2>Borrar Venta</h2>
+<p>¿Seguro que deseas eliminar la venta #{{ venta.id }}?</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Eliminar</button> <a class="btn btn-secondary" href="{% url 'ver_ventas' %}">Cancelar</a></form>
+{% endblock %}

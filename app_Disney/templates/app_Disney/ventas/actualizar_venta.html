@@ -1,0 +1,17 @@
+{% extends 'app_Disney/base.html' %}
+{% block content %}
+<h2>Actualizar Venta</h2>
+<form method="post">{% csrf_token %}
+  <div class="mb-3"><label class="form-label">Cliente</label>
+    <select class="form-select" name="cliente">
+      <option value="">-- Ninguno --</option>
+      {% for c in clientes %}
+        <option value="{{ c.id }}" {% if venta.cliente and venta.cliente.id == c.id %}selected{% endif %}>{{ c.nombre }} {{ c.apellido }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3"><label class="form-label">Cantidad</label><input class="form-control" type="number" name="cantidad" value="{{ venta.cantidad }}"></div>
+  <div class="mb-3"><label class="form-label">Total</label><input class="form-control" name="total" value="{{ venta.total }}"></div>
+  <button class="btn btn-primary" type="submit">Guardar</button>
+</form>
+{% endblock %}

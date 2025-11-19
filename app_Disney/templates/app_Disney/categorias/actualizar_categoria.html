@@ -1,0 +1,10 @@
+{% extends 'app_Disney/base.html' %}
+{% block content %}
+<h2>Actualizar Categoría</h2>
+<form method="post">{% csrf_token %}
+  <div class="mb-3"><label class="form-label">Nombre</label><input class="form-control" name="nombre" value="{{ categoria.nombre }}"></div>
+  <div class="mb-3"><label class="form-label">Descripción</label><textarea class="form-control" name="descripcion">{{ categoria.descripcion }}</textarea></div>
+  <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="activa" {% if categoria.activa %}checked{% endif %}><label class="form-check-label">Activa</label></div>
+  <button class="btn btn-primary" type="submit">Guardar</button>
+</form>
+{% endblock %}

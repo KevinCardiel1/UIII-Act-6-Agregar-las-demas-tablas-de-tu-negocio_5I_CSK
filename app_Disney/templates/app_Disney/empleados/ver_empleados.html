@@ -1,0 +1,19 @@
+{% extends 'app_Disney/base.html' %}
+{% block content %}
+<h2>Empleados</h2>
+<p><a class="btn btn-success" href="{% url 'agregar_empleado' %}">Agregar Empleado</a></p>
+<table class="table"><thead><tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Puesto</th><th>Acciones</th></tr></thead>
+<tbody>{% for e in empleados %}
+<tr>
+	<td>{{ e.id }}</td>
+	<td>{{ e.nombre }}</td>
+	<td>{{ e.apellido }}</td>
+	<td>{{ e.puesto }}</td>
+	<td>
+		<a class="btn btn-info btn-sm" href="#" title="Ver"><i class="fas fa-eye"></i></a>
+		<a class="btn btn-warning btn-sm" href="{% url 'actualizar_empleado' e.id %}" title="Editar"><i class="fas fa-edit"></i></a>
+		<a class="btn btn-danger btn-sm" href="{% url 'borrar_empleado' e.id %}" title="Borrar"><i class="fas fa-trash"></i></a>
+	</td>
+</tr>
+{% empty %}<tr><td colspan="5">No hay empleados.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

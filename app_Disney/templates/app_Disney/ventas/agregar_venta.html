@@ -1,0 +1,14 @@
+{% extends 'app_Disney/base.html' %}
+{% block content %}
+<h2>Agregar Venta</h2>
+<form method="post">{% csrf_token %}
+  <div class="mb-3"><label class="form-label">Cliente</label>
+    <select class="form-select" name="cliente"><option value="">-- Ninguno --</option>{% for c in clientes %}<option value="{{ c.id }}">{{ c.nombre }} {{ c.apellido }}</option>{% endfor %}</select>
+  </div>
+  <div class="mb-3"><label class="form-label">Producto</label>
+    <select class="form-select" name="producto">{% for p in productos %}<option value="{{ p.id }}">{{ p.nombre }} - {{ p.precio }}</option>{% endfor %}</select>
+  </div>
+  <div class="mb-3"><label class="form-label">Cantidad</label><input class="form-control" type="number" name="cantidad" value="1"></div>
+  <button class="btn btn-primary" type="submit">Guardar</button>
+</form>
+{% endblock %}

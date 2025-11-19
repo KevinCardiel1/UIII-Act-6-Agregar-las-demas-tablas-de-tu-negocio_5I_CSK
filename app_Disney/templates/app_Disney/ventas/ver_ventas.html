@@ -1,0 +1,20 @@
+{% extends 'app_Disney/base.html' %}
+{% block content %}
+<h2>Ventas</h2>
+<p><a class="btn btn-success" href="{% url 'agregar_venta' %}">Agregar Venta</a></p>
+<table class="table"><thead><tr><th>ID</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Total</th><th>Acciones</th></tr></thead>
+<tbody>{% for v in ventas %}
+<tr>
+	<td>{{ v.id }}</td>
+	<td>{{ v.cliente }}</td>
+	<td>{{ v.producto }}</td>
+	<td>{{ v.cantidad }}</td>
+	<td>{{ v.total }}</td>
+	<td>
+		<a class="btn btn-info btn-sm" href="#" title="Ver"><i class="fas fa-eye"></i></a>
+		<a class="btn btn-warning btn-sm" href="{% url 'actualizar_venta' v.id %}" title="Editar"><i class="fas fa-edit"></i></a>
+		<a class="btn btn-danger btn-sm" href="{% url 'borrar_venta' v.id %}" title="Borrar"><i class="fas fa-trash"></i></a>
+	</td>
+</tr>
+{% empty %}<tr><td colspan="6">No hay ventas.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

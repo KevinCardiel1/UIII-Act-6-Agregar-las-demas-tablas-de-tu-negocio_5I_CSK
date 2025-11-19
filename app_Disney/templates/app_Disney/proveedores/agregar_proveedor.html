@@ -1,0 +1,11 @@
+{% extends 'app_Disney/base.html' %}
+{% block content %}
+<h2>Agregar Proveedor</h2>
+<form method="post">{% csrf_token %}
+  <div class="mb-3"><label class="form-label">Nombre</label><input class="form-control" name="nombre" required></div>
+  <div class="mb-3"><label class="form-label">Teléfono</label><input class="form-control" name="telefono"></div>
+  <div class="mb-3"><label class="form-label">Email</label><input class="form-control" name="email"></div>
+  <div class="mb-3"><label class="form-label">Dirección</label><input class="form-control" name="direccion"></div>
+  <button class="btn btn-primary" type="submit">Guardar</button>
+</form>
+{% endblock %}
